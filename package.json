@@ -1,0 +1,15 @@
+{
+  "name": "pst-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browse, search and export Outlook PST and OST files entirely in the browser",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node test/serve.js",
+    "test": "node --test test/unit.test.js"
+  },
+  "devDependencies": {
+    "pst-extractor": "1.12.0"
+  }
+}

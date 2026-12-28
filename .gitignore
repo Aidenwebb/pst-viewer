@@ -1,0 +1,9 @@
+node_modules/
+
+# Mail, and anything the tests make from it
+/out/
+*.[pP][sS][tT]
+*.[oO][sS][tT]
+*.eml
+*.mbox
+*.msg

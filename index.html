@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>PST viewer</title>
+<meta name="description" content="Browse, search and export Outlook PST and OST files in your browser. Files stay on your computer.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Shown only if app.js has not started after a second. Inline, so it works when nothing else loads. */
+#not-started { visibility: hidden; animation: not-started 0s 1s forwards; }
+@keyframes not-started { to { visibility: visible; } }
+</style>
+<script type="module" src="src/app.js"></script>
+</head>
+<body data-pane="folders" class="empty">
+<header>
+  <h1>PST viewer</h1>
+  <form id="search" role="search">
+    <input id="query" type="search" placeholder="Search mail" aria-label="Search mail" autocomplete="off" spellcheck="false" aria-describedby="search-help">
+    <select id="scope" aria-label="Where to search">
+      <option value="all">All open files</option>
+      <option value="folder">This folder</option>
+    </select>
+    <label class="check"><input id="deep" type="checkbox" checked> Message text</label>
+    <button type="submit">Search</button>
+  </form>
+  <button id="open" type="button" class="primary">Open files</button>
+  <input id="picker" type="file" multiple accept=".pst,.ost" hidden>
+</header>
+
+<main>
+  <section id="welcome">
+    <div id="not-started">
+      <h2>PST viewer could not start</h2>
+      <p>If the address above begins with file://, the page was opened straight from disk, and browsers block its code there. In the project folder, run <code>npm start</code>, then open <a href="http://localhost:8137">http://localhost:8137</a>.</p>
+    </div>
+    <h2>Open Outlook PST and OST files</h2>
+    <p>Drop them anywhere on this page, or choose them from your computer. You can open several at once.</p>
+    <button type="button" class="primary" id="open-big">Choose files</button>
+    <p class="note">Files are read from your disk a piece at a time, so large ones are fine. Nothing is uploaded.</p>
+  </section>
+
+  <div id="side">
+    <nav id="folders" aria-label="Files and folders"></nav>
+    <div id="cache" hidden>
+      <p id="cache-text"></p>
+      <button type="button" id="forget" title="Senders, subjects, dates and sizes are saved. Message text and attachments are not.">Delete saved lists</button>
+    </div>
+  </div>
+
+  <section id="messages" aria-label="Messages">
+    <div class="bar">
+      <button type="button" class="back" data-to="folders">Folders</button>
+      <h2 id="list-title"></h2>
+      <select id="sort" aria-label="Sort messages">
+        <option value="date:1">Newest first</option>
+        <option value="date:0">Oldest first</option>
+        <option value="from:0">Sender</option>
+        <option value="subject:0">Subject</option>
+        <option value="size:1">Largest first</option>
+      </select>
+      <button type="button" id="export">Export</button>
+    </div>
+    <p id="list-status" role="status"></p>
+    <div id="list" role="listbox" tabindex="0" aria-label="Message list"></div>
+  </section>
+
+  <article id="reader" aria-label="Message" tabindex="-1">
+    <div class="bar only-narrow"><button type="button" class="back" data-to="list">Messages</button></div>
+    <div id="message"></div>
+  </article>
+</main>
+
+<p id="search-help" hidden>You can use from:, to:, subject:, has:attachment, after:2024-01-31 and before:2024-01-31, and put phrases in quotes.</p>
+<div id="toast" role="alert" hidden></div>
+<div id="drop" hidden>Drop to open</div>
+<noscript>PST viewer needs JavaScript to read your files.</noscript>
+</body>
+</html>
